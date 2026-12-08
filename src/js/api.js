@@ -1,5 +1,5 @@
 export async function fetchData(language){
-    const url = `https://api.github.com/search/repositories?q=${language}`;
+    const url = `https://api.github.com/search/repositories?q=language:${language}`;
     const response = await fetch(url);
 
     if (!response.ok){
@@ -10,4 +10,4 @@ export async function fetchData(language){
     const data = await response.json();
     console.log(data);
     return data;
-    
+}
