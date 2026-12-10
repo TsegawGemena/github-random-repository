@@ -13,12 +13,28 @@
     </header>
 
 
-  <main class="mx-auto max-w-3xl px-6 py-16">
+  <main class="mx-auto max-w-3xl px-6 py-16 mt-30">
     <section mb-8>
         <h2 class="mb-3 text-3xl font-bold font-serif">Discover your next favorite repository.</h2>
         <p class="text-gray-400">Explore random open-source GitHub repositories filtered by programming language.Pick a stack below and surface something new.</p>
 
+
     </section>
+    <form id="repo-form" class="flex gap-3 round-lg border border-gray-700 p-4">
+        <div class="flex-1">
+            <label for="language" class="sr-only">Select or enter a programming language</label>
+            <input type="text" id="language" name="languages" placeholder="choose or type a language... " class="w-full rounded-md border border-gray-600 bg-black px-4 py-2 text-white focus:border-green-600 focus:ring focus:ring-green-600 focus:ring-opacity-50" list="languages">
+            <datalist id="languages">
+                <option value="Javascript"></option>
+                <option value="Python"></option>
+                <option value="Java"></option>
+                <option value="C++"></option>
+            </datalist>
+        </div>
+        <button type="submit" class="rounded-md bg-green-600 px-5 py-3 font-semibold hover:bg-green-700">Find a Repository</button>
+    </form>
+    <section id="repository-result" class="mt-6"></section>
+
   </main>  
     
     
