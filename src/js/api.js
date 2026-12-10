@@ -1,5 +1,15 @@
 export async function fetchData(language){
-    const url = `https://api.github.com/search/repositories?q=language:${language}`;
+
+    const query = language === "all"
+        ? ""
+        : `language:${language}`;
+    const params = new URLSearchParams({
+        q: query,
+        per_page:"100"
+    });
+
+    const url = `https://api.github.com/search/repositories?${params}`;
+
     const response = await fetch(url);
 
     if (!response.ok){
@@ -8,6 +18,6 @@ export async function fetchData(language){
 
     }
     const data = await response.json();
-    console.log(data);
+   
     return data;
 }
