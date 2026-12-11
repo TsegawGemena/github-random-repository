@@ -1,4 +1,5 @@
 import "./styles/input.css";
+import "./js/main.js";
 
 import {fetchData} from "./js/api.js";
 
@@ -9,4 +10,4 @@ fetchData("javascript")
     })
     .catch(error=>{
         console.error(error);
-    });
+    }); 
