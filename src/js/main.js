@@ -1,4 +1,5 @@
 import {fetchData} from "./api.js";
+import {displayRepository} from "./dom.js";
  const form = document.querySelector("#repo-form");
  const languageInput = document.querySelector("#language");
 
@@ -10,7 +11,9 @@ import {fetchData} from "./api.js";
     }
     try{
         const data = await fetchData(language);
-        console.log(data);
+        const randomIndex = Math.floor(Math.random() * data.items.length);
+        const repository = data.items[randomIndex];
+        displayRepository(repository);
     }catch(error){
         console.error(error);
     }
